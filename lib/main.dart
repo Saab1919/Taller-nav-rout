@@ -1,25 +1,64 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MainApp());
+  runApp(MyApp());
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
-
+class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: Scaffold(
-        body: Row(
+      title: 'Reto Flutter',
+      home: InicioScreen(),
+    );
+  }
+}
+
+class InicioScreen extends StatefulWidget {
+  @override
+  _InicioScreenState createState() => _InicioScreenState();
+}
+
+class _InicioScreenState extends State<InicioScreen> {
+
+  int numeroFinal = 0;
+
+  void irAlContador() async {
+    final resultado = await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ContadorScreen(),
+      ),
+    );
+
+    if (resultado != null) {
+      setState(() {
+        numeroFinal = resultado;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Inicio")),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-              padding: EdgeInsets.all(30),
-              width: 400,
-              height: 800,
-              child: description,
+
+            Text(
+              "Número final: $numeroFinal",
+              style: TextStyle(fontSize: 22),
             ),
-            imageCook
+
+            SizedBox(height: 20),
+
+            ElevatedButton(
+              onPressed: irAlContador,
+              child: Text("Ir al Contador"),
+            ),
+
           ],
         ),
       ),
@@ -27,117 +66,56 @@ class MainApp extends StatelessWidget {
   }
 }
 
-const ratings = Row(
-  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-  children: [
-    Row(
-      children: [
-        Icon(Icons.star),
-        Icon(Icons.star),
-        Icon(Icons.star),
-        Icon(Icons.star),
-        Icon(Icons.star),
-      ],
-    ),
-    Text(
-      "170 Reviews",
-      style: TextStyle(fontWeight: FontWeight.bold),
-    )
-  ],
-);
+class ContadorScreen extends StatefulWidget {
+  @override
+  _ContadorScreenState createState() => _ContadorScreenState();
+}
 
-const iconsDescription = Row(
-  mainAxisAlignment: MainAxisAlignment.spaceAround,
-  children: [
-    Column(
-      children: [
-        Icon(
-          Icons.kitchen,
-          color: Colors.green,
-        ),
-        Text(
-          "PREP:",
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-        Text(
-          "25 min",
-          style: TextStyle(fontWeight: FontWeight.bold),
-        )
-      ],
-    ),
-    Column(
-      children: [
-        Icon(
-          Icons.timer,
-          color: Colors.green,
-        ),
-        Text(
-          "COOK:",
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-        Text(
-          "1 hr",
-          style: TextStyle(fontWeight: FontWeight.bold),
-        )
-      ],
-    ),
-    Column(
-      children: [
-        Icon(
-          Icons.restaurant,
-          color: Colors.green,
-        ),
-        Text(
-          "FEEDS:",
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-        Text(
-          "4-6",
-          style: TextStyle(fontWeight: FontWeight.bold),
-        )
-      ],
-    ),
-  ],
-);
+class _ContadorScreenState extends State<ContadorScreen> {
 
-const description = Center(
-  child: Column(
-    children: [
-      SizedBox(
-        height: 50,
-        width: 100,
-      ),
-      Text(
-        "Stiven Mesa Londoño",
-        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
-      ),
-      SizedBox(
-        height: 10,
-      ),
-      Text(
-        "En 2021 firmó con Warner Music Latina y lanzó su álbum debut Hecho en Medellín, cuyo sencillo «Medallo» alcanzó el número uno en Colombia y superó los 400 millones de reproducciones en YouTube. El disco también incluyó un tema inspirado en Octavio Mesa.",
-        style: TextStyle(fontSize: 18),
-      ),
-      SizedBox(
-        height: 20,
-      ),
-      ratings,
-      SizedBox(
-        height: 30,
-      ),
-      iconsDescription
-    ],
-  ),
-);
+  int contador = 0;
 
-final imageCook = Container(
-  width: 550,
-  height: 600,
-  decoration: BoxDecoration(
-    // Para que no se vea tan cuadrado
-    image: DecorationImage(
-      image: AssetImage("Strawberry.jpg"), // Aquí pones el nombre de tu archivo
-      fit: BoxFit.cover, // Esto hace que la imagen llene todo el container
-    ),
-  ),
-);
+  void sumar() {
+    setState(() {
+      contador++;
+    });
+  }
+
+  void volver() {
+    Navigator.pop(context, contador);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Contador")),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+
+            Text(
+              "$contador",
+              style: TextStyle(fontSize: 40),
+            ),
+
+            SizedBox(height: 20),
+
+            ElevatedButton(
+              onPressed: sumar,
+              child: Text("Sumar 1"),
+            ),
+
+            SizedBox(height: 10),
+
+            ElevatedButton(
+              onPressed: volver,
+              child: Text("Volver al Inicio"),
+            ),
+
+          ],
+        ),
+      ),
+    );
+  }
+}
